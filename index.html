@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroBot — Farming Assistant</title>
+    <!-- Add a friendly farm font and modern styles -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="chat-container">
+        <header class="chat-header" role="banner" aria-label="AgroBot header">
+            <div class="header-content">
+                <div class="logo-area">
+                    <span class="logo-icon">🌾</span>
+                    <div class="title-area">
+                        <h1 class="brand">AgroBot</h1>
+                        <div class="status"><span class="status-dot"></span>Online</div>
+                    </div>
+                </div>
+                <p class="subtitle">आपका कृषि सहायक | Your Farming Assistant</p>
+            </div>
+            <div class="header-decoration"></div>
+        </header>
+
+        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite">
+            <div class="welcome-message">
+                <h2>नमस्ते! Welcome to AgroBot 🌱</h2>
+                <p>I can help you with farming advice in Hindi. Try asking about:</p>
+                <div class="suggestion-chips">
+                    <button class="chip" onclick="suggestTopic('फसल की देखभाल')">
+                        <i class="fas fa-seedling"></i> फसल की देखभाल
+                    </button>
+                    <button class="chip" onclick="suggestTopic('कीट नियंत्रण')">
+                        <i class="fas fa-bug"></i> कीट नियंत्रण
+                    </button>
+                    <button class="chip" onclick="suggestTopic('सिंचाई के तरीके')">
+                        <i class="fas fa-tint"></i> सिंचाई
+                    </button>
+                    <button class="chip" onclick="suggestTopic('मिट्टी की जाँच')">
+                        <i class="fas fa-layer-group"></i> मिट्टी
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <div class="input-wrapper">
+                <input type="text" id="userInput" placeholder="कृषि संबंधित प्रश्न पूछें... (Ask your farming question...)" aria-label="Type your message">
+                <div class="input-actions">
+                    <button class="clear-btn" id="clearBtn" aria-label="Clear message">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <button id="sendBtn" aria-label="Send message">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+
+        <!-- Loading indicator -->
+        <div class="loading-indicator" id="loadingIndicator" style="display: none;">
+            <div class="spinner"></div>
+            <span>Thinking...</span>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
